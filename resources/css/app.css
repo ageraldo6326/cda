@@ -61,6 +61,106 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
+/* Paleta administrativa con contraste AA y equivalentes para modo oscuro. */
+.admin-shell :where(.text-slate-500) {
+    color: #475569;
+}
+
+.admin-shell :where(.text-slate-600) {
+    color: #334155;
+}
+
+.admin-shell :where(.border-blue-100, .border-slate-100) {
+    border-color: #cbd5e1;
+}
+
+.admin-shell :where(.border-blue-200, .border-slate-200) {
+    border-color: #b8c7da;
+}
+
+.dark .admin-shell :where(.bg-white) {
+    background-color: #111c2e;
+}
+
+.dark .admin-shell :where(.bg-slate-50, .bg-slate-50\/80, .bg-slate-100) {
+    background-color: #1e293b;
+}
+
+.dark .admin-shell :where(.bg-blue-50, .bg-blue-50\/30, .bg-blue-50\/40, .bg-blue-50\/50, .bg-blue-50\/60, .bg-blue-100) {
+    background-color: #132744;
+}
+
+.dark .admin-shell :where(.text-\[\#0b1b38\], .text-slate-800, .text-slate-900, .text-blue-950) {
+    color: #f8fafc;
+}
+
+.dark .admin-shell :where(.text-slate-500, .text-slate-600, .text-slate-700) {
+    color: #cbd5e1;
+}
+
+.dark .admin-shell :where(.text-\[\#0876ad\], .text-blue-700, .text-blue-800, .text-blue-900, .text-cyan-700, .text-cyan-800) {
+    color: #7dd3fc;
+}
+
+.dark .admin-shell :where(.border-blue-100, .border-blue-200, .border-blue-300, .border-slate-100, .border-slate-200, .border-slate-300, .ring-blue-100, .ring-slate-200) {
+    border-color: #475569;
+    --tw-ring-color: #475569;
+}
+
+.dark .admin-shell :where(.divide-slate-100) > :not(:last-child) {
+    border-color: #475569;
+}
+
+.dark .admin-shell :where(.bg-emerald-50, .bg-emerald-100) {
+    background-color: #064e3b;
+}
+
+.dark .admin-shell :where(.text-emerald-700, .text-emerald-800, .text-emerald-900) {
+    color: #a7f3d0;
+}
+
+.dark .admin-shell :where(.border-emerald-200, .ring-emerald-100) {
+    border-color: #047857;
+    --tw-ring-color: #047857;
+}
+
+.dark .admin-shell :where(.bg-amber-50, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-100) {
+    background-color: #451a03;
+}
+
+.dark .admin-shell :where(.text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950) {
+    color: #fde68a;
+}
+
+.dark .admin-shell :where(.border-amber-200, .ring-amber-100) {
+    border-color: #b45309;
+    --tw-ring-color: #b45309;
+}
+
+.dark .admin-shell :where(.bg-red-50, .bg-red-50\/50) {
+    background-color: #450a0a;
+}
+
+.dark .admin-shell :where(.text-red-600, .text-red-700, .text-red-800, .text-red-900) {
+    color: #fecaca;
+}
+
+.dark .admin-shell :where(.border-red-200) {
+    border-color: #b91c1c;
+}
+
+.dark .admin-shell :where(.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-cyan-50, .bg-cyan-100) {
+    background-color: #1e1b4b;
+}
+
+.dark .admin-shell :where(.text-indigo-700, .text-indigo-800, .text-indigo-900, .text-indigo-950, .text-violet-700) {
+    color: #c4b5fd;
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
