@@ -4,7 +4,7 @@
         @include('partials.head')
     </head>
     <body class="admin-shell min-h-screen bg-[#e8eef8] text-[#0b1b38] dark:bg-slate-950 dark:text-slate-100">
-        <flux:sidebar sticky stashable class="border-r border-blue-200 !bg-white dark:border-slate-700 dark:!bg-slate-900">
+        <flux:sidebar sticky stashable class="border-r border-slate-300 !bg-white text-slate-900 max-lg:shadow-2xl max-lg:shadow-slate-950/35 dark:border-slate-600 dark:!bg-[#0b1220] dark:text-white">
             <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
             <a href="{{ route('admin.dashboard') }}" class="mr-5 flex items-center gap-2" wire:navigate>
@@ -41,10 +41,10 @@
             <flux:spacer />
 
             <!-- Desktop User Menu -->
-            <div class="flex items-center gap-2 border-t border-blue-200 pt-4 dark:border-slate-700">
+            <div class="grid gap-3 border-t border-slate-300 pt-4 dark:border-slate-600">
                 <flux:dropdown position="bottom" align="start">
                     <flux:profile
-                        class="min-w-0"
+                        class="min-w-0 border border-transparent px-1.5 py-1.5 hover:border-slate-300 dark:hover:border-slate-600"
                         :name="auth()->user()->name"
                         :initials="auth()->user()->initials()"
                         icon-trailing="chevrons-up-down"
@@ -81,7 +81,7 @@
                     </flux:menu>
                 </flux:dropdown>
 
-                <x-appearance-toggle compact />
+                <x-appearance-toggle class="w-full" />
             </div>
         </flux:sidebar>
 
@@ -91,7 +91,7 @@
 
             <flux:spacer />
 
-            <x-appearance-toggle class="mr-2" />
+            <x-appearance-toggle class="mr-1 max-w-[12rem] sm:mr-2 sm:max-w-[15rem]" />
 
             <flux:dropdown position="top" align="end">
                 <flux:profile
