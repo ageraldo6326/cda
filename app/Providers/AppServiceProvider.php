@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Actions\RecordAuditLog;
+use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Auth\Events\Login;
@@ -14,6 +15,7 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -32,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Route::bind('usuario', fn (string $value): User => User::query()
+            ->internal()
+            ->findOrFail($value));
+
         $this->registerAuditListeners();
         $this->registerQueryMonitoring();
     }

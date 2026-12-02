@@ -3,7 +3,6 @@
 use App\Http\Controllers\DemoDataController;
 use App\Http\Controllers\OperationalAgendaPrintController;
 use App\Livewire\Actions\Logout;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -16,10 +15,6 @@ Route::redirect('/login', '/admin/login');
 Volt::route('register', 'auth.register')
     ->middleware(['local', 'guest'])
     ->name('register');
-
-Route::bind('usuario', fn (string $value): User => User::query()
-    ->internal()
-    ->findOrFail($value));
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {

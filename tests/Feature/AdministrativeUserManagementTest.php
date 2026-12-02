@@ -108,6 +108,17 @@ test('editing with an empty password preserves the current password', function (
         ->password->toBe($passwordHash);
 });
 
+test('a superadministrator can open the edit page for an internal account', function () {
+    $administrator = User::factory()->superAdministrator()->create();
+    $operator = User::factory()->operator()->create(['name' => 'Usuario Editable']);
+
+    $this->actingAs($administrator)
+        ->get(route('admin.users.edit', $operator))
+        ->assertOk()
+        ->assertSee('Editar usuario interno')
+        ->assertSee('Usuario Editable');
+});
+
 test('a member account cannot be loaded through the administrative edit route', function () {
     $administrator = User::factory()->superAdministrator()->create();
     $member = User::factory()->member()->create();
