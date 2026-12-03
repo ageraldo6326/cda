@@ -22,6 +22,23 @@ class DashboardTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->get('/admin');
-        $response->assertStatus(200);
+
+        $response->assertOk();
+    }
+
+    public function test_authenticated_users_see_the_session_expiration_dialog(): void
+    {
+        config(['session.lifetime' => 15]);
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $response = $this->get('/admin');
+
+        $response
+            ->assertOk()
+            ->assertSee('data-session-expiration', escape: false)
+            ->assertSee('data-session-lifetime-minutes="15"', escape: false)
+            ->assertSeeText('La sesión expiró')
+            ->assertSeeText('Autenticarse nuevamente');
     }
 }

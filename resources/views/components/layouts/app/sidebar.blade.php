@@ -133,6 +133,8 @@
 
         {{ $slot }}
 
+        <x-session-expired-modal />
+
         @fluxScripts
     </body>
 </html>
